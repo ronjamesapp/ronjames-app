@@ -30,6 +30,7 @@ export default function Footer() {
             <li><a href="/#audit" className="hover:underline">Audit</a></li>
             <li><a href="/#contact" className="hover:underline">Contact</a></li>
             <li><a href="/privacy" className="hover:underline">Privacy policy</a></li>
+            <li><a href="/refunds" className="hover:underline">Refunds and cancellation</a></li>
           </ul>
         </div>
 
