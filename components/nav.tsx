@@ -3,10 +3,11 @@
 import { useEffect, useState } from "react";
 
 const NAV_ITEMS = [
-  { href: "#systems", label: "Systems" },
-  { href: "#lab", label: "Lab" },
-  { href: "#founder", label: "Founder" },
-  { href: "#audit", label: "Audit" },
+  { href: "/software", label: "Software" },
+  { href: "/#systems", label: "Marketing" },
+  { href: "/#founder", label: "Founder" },
+  { href: "/#audit", label: "Audit" },
+  { href: "/#contact", label: "Contact" },
 ];
 
 export default function Nav() {
@@ -30,7 +31,7 @@ export default function Nav() {
     >
       <div className="container-x flex h-16 items-center justify-between sm:h-20">
         <a
-          href="#top"
+          href="/"
           className="font-display text-lg font-black tracking-tightish"
         >
           Ron James
@@ -49,7 +50,7 @@ export default function Nav() {
         </nav>
 
         <div className="hidden md:block">
-          <a href="#audit" className="btn-primary">
+          <a href="/#audit" className="btn-primary">
             Book AI Audit
           </a>
         </div>
@@ -82,7 +83,7 @@ export default function Nav() {
               </a>
             ))}
             <a
-              href="#audit"
+              href="/#audit"
               onClick={() => setOpen(false)}
               className="btn-primary mt-2 w-full"
             >

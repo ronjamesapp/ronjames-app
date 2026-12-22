@@ -3,6 +3,8 @@
 import { useState } from "react";
 
 const INTERESTS = [
+  "Custom software",
+  "Software support and maintenance",
   "AI Audit",
   "AIOS Implementation",
   "Fractional Head of Marketing",

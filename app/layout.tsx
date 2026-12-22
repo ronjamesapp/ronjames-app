@@ -15,13 +15,16 @@ const SITE_URL = "https://ronjames.app";
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "Ron James — AI-Driven Growth Marketing & AIOS Architect",
+    default: "Ron James — Custom Software, AI and Growth Marketing",
     template: "%s · Ron James",
   },
   description:
-    "Ron James builds AI-enhanced marketing systems and AIOS workflows that scale revenue through data, creativity, and automation. San Diego, CA.",
+    "Ronzo Marketing Group Inc, founded by Ron James, designs, builds and supports custom web and iPhone apps, AI workflows and growth marketing systems. San Diego, CA.",
   keywords: [
     "Ron James",
+    "Ronzo Marketing Group Inc",
+    "custom software development",
+    "software support and maintenance",
     "AI marketing",
     "AIOS",
     "marketing automation",
@@ -36,17 +39,17 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     url: SITE_URL,
-    title: "Ron James — AI-Driven Growth Marketing & AIOS Architect",
+    title: "Ron James — Custom Software, AI and Growth Marketing",
     description:
-      "Building AI-enhanced marketing engines for high-growth teams. Predictive systems, automation, and the AIOS playbook.",
+      "Custom web and iPhone apps, AI workflows and growth marketing from Ronzo Marketing Group Inc.",
     siteName: "Ron James",
     locale: "en_US",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Ron James — AI-Driven Growth Marketing & AIOS Architect",
+    title: "Ron James — Custom Software, AI and Growth Marketing",
     description:
-      "Building AI-enhanced marketing engines for high-growth teams.",
+      "Custom web and iPhone apps, AI workflows and growth marketing.",
     creator: "@ronjamesapp",
   },
   robots: { index: true, follow: true },
@@ -90,7 +93,8 @@ const schemaPerson = {
 const schemaService = {
   "@context": "https://schema.org",
   "@type": "ProfessionalService",
-  name: "Ron James — AI Marketing & AIOS Studio",
+  name: "Ronzo Marketing Group Inc",
+  legalName: "Ronzo Marketing Group Inc",
   url: SITE_URL,
   email: "mailto:rj@ronjames.app",
   telephone: "+1-310-748-8758",
@@ -98,12 +102,16 @@ const schemaService = {
   areaServed: { "@type": "AdministrativeArea", name: "United States" },
   address: {
     "@type": "PostalAddress",
+    streetAddress: "2869 Historic Decatur Rd",
     addressLocality: "San Diego",
     addressRegion: "CA",
+    postalCode: "92106",
     addressCountry: "US",
   },
   founder: { "@type": "Person", name: "Ron James" },
   serviceType: [
+    "Custom Software Development",
+    "Software Support and Maintenance",
     "AI Marketing Strategy",
     "AIOS Implementation",
     "Marketing Automation",
@@ -116,6 +124,15 @@ const schemaService = {
     "@type": "OfferCatalog",
     name: "Engagements",
     itemListElement: [
+      {
+        "@type": "Offer",
+        itemOffered: {
+          "@type": "Service",
+          name: "Custom Software Development and Support",
+          description:
+            "Design, build, hosting and ongoing support of custom web and iPhone apps.",
+        },
+      },
       {
         "@type": "Offer",
         itemOffered: {

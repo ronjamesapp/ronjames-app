@@ -1,3 +1,5 @@
+import { BUSINESS } from "@/lib/business";
+
 export default function Footer() {
   const year = new Date().getFullYear();
   return (
@@ -8,9 +10,11 @@ export default function Footer() {
             Ron James
           </p>
           <p className="mt-3 text-sm text-ink/60">
-            AI-driven growth marketing &amp; AIOS architect.
+            Custom software, AI and growth marketing by {BUSINESS.legalName}.
             <br />
-            San Diego, CA · PST
+            {BUSINESS.street}
+            <br />
+            {BUSINESS.city}, {BUSINESS.region} {BUSINESS.postalCode}
           </p>
         </div>
 
@@ -19,11 +23,13 @@ export default function Footer() {
             Sections
           </p>
           <ul className="mt-4 space-y-2 text-sm">
-            <li><a href="#systems" className="hover:underline">Systems</a></li>
-            <li><a href="#lab" className="hover:underline">The Lab</a></li>
-            <li><a href="#founder" className="hover:underline">Founder</a></li>
-            <li><a href="#audit" className="hover:underline">Audit</a></li>
-            <li><a href="#contact" className="hover:underline">Contact</a></li>
+            <li><a href="/software" className="hover:underline">Software</a></li>
+            <li><a href="/#systems" className="hover:underline">Marketing</a></li>
+            <li><a href="/#lab" className="hover:underline">The Lab</a></li>
+            <li><a href="/#founder" className="hover:underline">Founder</a></li>
+            <li><a href="/#audit" className="hover:underline">Audit</a></li>
+            <li><a href="/#contact" className="hover:underline">Contact</a></li>
+            <li><a href="/privacy" className="hover:underline">Privacy policy</a></li>
           </ul>
         </div>
 
@@ -57,8 +63,8 @@ export default function Footer() {
       </div>
 
       <div className="container-x mt-12 flex flex-col items-start justify-between gap-2 border-t border-ink/10 pt-6 text-xs text-ink/50 sm:flex-row sm:items-center">
-        <p>© {year} Ron James. All rights reserved.</p>
-        <p>Engineered marketing systems · Built on Next.js</p>
+        <p>© {year} {BUSINESS.legalName}. All rights reserved.</p>
+        <p>Ron James is the founder of {BUSINESS.legalName}</p>
       </div>
     </footer>
   );

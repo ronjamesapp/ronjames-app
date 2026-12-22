@@ -4,6 +4,7 @@ import Footer from "@/components/footer";
 import Testimonials from "@/components/testimonials";
 import ContactForm from "@/components/contact-form";
 import Booking from "@/components/booking";
+import { BUSINESS, SOFTWARE_SERVICES } from "@/lib/business";
 import {
   COMPETENCIES,
   ROLES,
@@ -23,32 +24,26 @@ export default function Home() {
         >
           <div className="container-x grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-14">
             <div className="lg:col-span-7">
-              <p className="eyebrow mb-6">San Diego · Available Q3 2026</p>
+              <p className="eyebrow mb-6">{BUSINESS.legalName} · San Diego</p>
               <h1 className="h-display text-[18vw] sm:text-[12vw] lg:text-[9.5rem] xl:text-[10.5rem]">
                 Ron <br className="hidden sm:block" />
                 James
               </h1>
               <p className="mt-8 max-w-xl text-2xl font-bold leading-tight tracking-tight text-ink/85 sm:text-3xl">
-                AI-Enhanced Marketing, Built for Human Impact and Revenue
-                Growth.
+                Custom Software and AI Systems That Run Your Operations and Grow
+                Your Revenue.
               </p>
               <p className="mt-6 max-w-prose2 text-lg text-ink/70">
-                I create growth marketing systems that merge data, creativity,
-                and automation — helping brands scale revenue with intelligence
-                and authenticity.
+                My company, {BUSINESS.legalName}, designs, builds and supports
+                custom web and iPhone apps, and creates the AI and marketing
+                systems that go with them.
               </p>
               <div className="mt-10 flex flex-wrap items-center gap-3">
-                <a href="#audit" className="btn-primary">
+                <a href="/software" className="btn-primary">
+                  See the software
+                </a>
+                <a href="#audit" className="btn-ghost">
                   Book an AI Audit
-                </a>
-                <a href="#systems" className="btn-ghost">
-                  View Systems
-                </a>
-                <a
-                  href="/ron-james-cv.pdf"
-                  className="text-sm font-semibold underline-offset-4 hover:underline"
-                >
-                  Download CV ↓
                 </a>
               </div>
             </div>
@@ -63,6 +58,43 @@ export default function Home() {
                   sizes="(min-width: 1024px) 40vw, 100vw"
                   className="object-cover"
                 />
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* SOFTWARE */}
+        <section id="software" className="panel-dark py-20 sm:py-28">
+          <div className="container-x">
+            <h2 className="h-section max-w-4xl text-4xl text-paper sm:text-5xl">
+              Software we design, build and support.
+            </h2>
+            <div className="mt-12 grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-14">
+              <div className="lg:col-span-7">
+                <Image
+                  src="/software/equipment-board.jpg"
+                  alt="Equipment board from a field operations app, shown with sample data"
+                  width={1680}
+                  height={1000}
+                  sizes="(min-width: 1024px) 58vw, 100vw"
+                  className="w-full rounded-2xl"
+                />
+                <p className="mt-3 text-sm text-paper/60">
+                  Field operations app, shown with sample data.
+                </p>
+              </div>
+              <div className="space-y-6 lg:col-span-5">
+                {SOFTWARE_SERVICES.map((s) => (
+                  <div key={s.title}>
+                    <h3 className="text-lg font-bold">{s.title}</h3>
+                    <p className="mt-1 text-sm leading-relaxed text-paper/75">
+                      {s.body}
+                    </p>
+                  </div>
+                ))}
+                <a href="/software" className="btn-on-dark">
+                  How it works
+                </a>
               </div>
             </div>
           </div>
@@ -338,8 +370,7 @@ export default function Home() {
                 Contact
               </p>
               <h2 className="mt-4 h-section text-4xl text-paper sm:text-5xl">
-                Let’s build a marketing system that doesn’t just work — it
-                dominates.
+                Tell us what you need built, supported or grown.
               </h2>
               <p className="mt-6 max-w-prose2 text-lg text-paper/70">
                 Drop a note. I read everything that comes through the form.
@@ -358,8 +389,13 @@ export default function Home() {
                   <span className="text-paper">Phone · </span>310.748.8758
                 </p>
                 <p>
-                  <span className="text-paper">Location · </span>San Diego, CA
-                  (PST)
+                  <span className="text-paper">Business · </span>
+                  {BUSINESS.legalName}
+                </p>
+                <p>
+                  <span className="text-paper">Address · </span>
+                  {BUSINESS.street}, {BUSINESS.city}, {BUSINESS.region}{" "}
+                  {BUSINESS.postalCode}
                 </p>
               </div>
             </div>
