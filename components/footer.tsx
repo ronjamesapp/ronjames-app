@@ -7,10 +7,11 @@ export default function Footer() {
       <div className="container-x grid grid-cols-1 gap-8 sm:grid-cols-3">
         <div>
           <p className="font-display text-xl font-black tracking-tightish">
-            Ron James
+            Ronzo Marketing Group
           </p>
           <p className="mt-3 text-sm text-ink/60">
-            Custom software, AI and growth marketing by {BUSINESS.legalName}.
+            AI-native marketing, custom software and support by{" "}
+            {BUSINESS.legalName}.
             <br />
             {BUSINESS.street}
             <br />
@@ -23,8 +24,9 @@ export default function Footer() {
             Sections
           </p>
           <ul className="mt-4 space-y-2 text-sm">
+            <li><a href="/work" className="hover:underline">Work</a></li>
             <li><a href="/software" className="hover:underline">Software</a></li>
-            <li><a href="/#systems" className="hover:underline">Marketing</a></li>
+            <li><a href="/#services" className="hover:underline">Services</a></li>
             <li><a href="/#lab" className="hover:underline">The Lab</a></li>
             <li><a href="/#founder" className="hover:underline">Founder</a></li>
             <li><a href="/#audit" className="hover:underline">Audit</a></li>

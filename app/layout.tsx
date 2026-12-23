@@ -15,11 +15,11 @@ const SITE_URL = "https://ronjames.app";
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "Ron James — Custom Software, AI and Growth Marketing",
-    template: "%s · Ron James",
+    default: "Ronzo Marketing Group: AI-Native Marketing and Custom Software",
+    template: "%s · Ronzo Marketing Group",
   },
   description:
-    "Ronzo Marketing Group Inc, founded by Ron James, designs, builds and supports custom web and iPhone apps, AI workflows and growth marketing systems. San Diego, CA.",
+    "Ronzo Marketing Group Inc, founded by Ron James, is an AI-native marketing group for brands and SMBs: brand, growth and performance marketing, plus custom software and support. San Diego, CA.",
   keywords: [
     "Ron James",
     "Ronzo Marketing Group Inc",
@@ -39,15 +39,15 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     url: SITE_URL,
-    title: "Ron James — Custom Software, AI and Growth Marketing",
+    title: "Ronzo Marketing Group: AI-Native Marketing and Custom Software",
     description:
-      "Custom web and iPhone apps, AI workflows and growth marketing from Ronzo Marketing Group Inc.",
-    siteName: "Ron James",
+      "Brand, growth and performance marketing, plus custom web and iPhone apps, from Ronzo Marketing Group Inc.",
+    siteName: "Ronzo Marketing Group",
     locale: "en_US",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Ron James — Custom Software, AI and Growth Marketing",
+    title: "Ronzo Marketing Group: AI-Native Marketing and Custom Software",
     description:
       "Custom web and iPhone apps, AI workflows and growth marketing.",
     creator: "@ronjamesapp",
@@ -112,6 +112,7 @@ const schemaService = {
   serviceType: [
     "Custom Software Development",
     "Software Support and Maintenance",
+    "Forward-Deployed Engineering",
     "AI Marketing Strategy",
     "AIOS Implementation",
     "Marketing Automation",

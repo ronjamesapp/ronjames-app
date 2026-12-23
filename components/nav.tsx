@@ -3,8 +3,9 @@
 import { useEffect, useState } from "react";
 
 const NAV_ITEMS = [
+  { href: "/work", label: "Work" },
   { href: "/software", label: "Software" },
-  { href: "/#systems", label: "Marketing" },
+  { href: "/#services", label: "Services" },
   { href: "/#founder", label: "Founder" },
   { href: "/#audit", label: "Audit" },
   { href: "/#contact", label: "Contact" },
@@ -34,7 +35,7 @@ export default function Nav() {
           href="/"
           className="font-display text-lg font-black tracking-tightish"
         >
-          Ron James
+          Ronzo Marketing Group
         </a>
 
         <nav className="hidden items-center gap-8 md:flex">

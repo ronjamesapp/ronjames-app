@@ -19,6 +19,10 @@ export const SOFTWARE_SERVICES = [
     body: "Web and iPhone apps designed around how your team already works, so scheduling, reports and records live in one place.",
   },
   {
+    title: "Forward-deployed engineering (FDE)",
+    body: "An engineer works alongside your marketing and operations team, finds what slows it down, and builds and ships the fix with you.",
+  },
+  {
     title: "Monthly support and maintenance",
     body: "Bug fixes, security patches, app store updates and changes based on feedback from the people using the app.",
   },
@@ -29,5 +33,24 @@ export const SOFTWARE_SERVICES = [
   {
     title: "AI and workflow automation",
     body: "Automations and AI tools that connect to your existing systems and take repetitive work off your team.",
+  },
+];
+
+export const PILLARS = [
+  {
+    title: "Brand",
+    body: "Positioning, identity, content and video, so people know who you are and why to choose you.",
+  },
+  {
+    title: "Growth",
+    body: "Go-to-market, search, social and lifecycle campaigns that bring in customers and keep them coming back.",
+  },
+  {
+    title: "Performance",
+    body: "Paid media, landing pages, conversion and reporting, so you can see what each dollar is doing.",
+  },
+  {
+    title: "Operations",
+    body: "Custom apps, AI and automation that handle the work growth creates: bookings, crews, clients and follow-up.",
   },
 ];
