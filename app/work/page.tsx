@@ -8,7 +8,7 @@ import { BUSINESS, PILLARS } from "@/lib/business";
 export const metadata: Metadata = {
   title: "Work: Apps and Marketing",
   description:
-    "Apps and marketing by Ronzo Marketing Group Inc: retreat planning, fitness studios, field operations, barbershops, online coaches and home services.",
+    "Apps and marketing by Ronzo Marketing Group Inc: retreat planning, fitness studios, construction, home services, barbershops and online coaches.",
   alternates: { canonical: "/work" },
 };
 
@@ -79,7 +79,7 @@ const EXAMPLES: {
   id: string;
   title: string;
   body: string;
-  desktop?: Shot;
+  desktop: Shot;
   phone: Shot;
 }[] = [
   {
@@ -110,8 +110,25 @@ const EXAMPLES: {
   },
   {
     id: "construction",
-    title: "Construction and home services",
-    body: "The office tracks jobs, crews and equipment. The customer sees when the technician arrives and what will be done.",
+    title: "Construction",
+    body: "The office schedules crews, trucks and equipment for the week, and everyone gets their start time and job site on their phone. Truck inspections, daily reports and signed time and materials tickets come back from the field the same day.",
+    desktop: {
+      src: "/work/build-desk.webp",
+      alt: "Example weekly crew schedule for a builder, with jobs, start times and where each piece of equipment is",
+    },
+    phone: {
+      src: "/work/build-today.webp",
+      alt: "Example crew app with today's start time, job site map and crew",
+    },
+  },
+  {
+    id: "home-services",
+    title: "Home services",
+    body: "Every job moves from estimate to scheduled to paid on one board. The customer sees when the technician arrives and what will be done, and gets a text if the time changes.",
+    desktop: {
+      src: "/work/home-desk.webp",
+      alt: "Example home services job board with estimates sent, scheduled, today and invoiced",
+    },
     phone: {
       src: "/work/home-phone.webp",
       alt: "Example home services app showing a technician on the way",
@@ -123,6 +140,25 @@ const SHOP_SCREENS: Shot[] = [
   { src: "/work/barber-menu.webp", alt: "Example shop screen: service menu" },
   { src: "/work/barber-offer.webp", alt: "Example shop screen: two cuts, one price offer" },
   { src: "/work/barber-hire.webp", alt: "Example shop screen: hiring barbers" },
+];
+
+const FIELD_SCREENS: { shot: Shot; title: string; body: string }[] = [
+  {
+    shot: {
+      src: "/work/build-inspect.webp",
+      alt: "Example truck inspection checklist with one item that needs repair",
+    },
+    title: "Truck inspections",
+    body: "Drivers check the truck before the trip and send problems to the shop with a photo.",
+  },
+  {
+    shot: {
+      src: "/work/build-report.webp",
+      alt: "Example daily report with work done, photos, delays and a signature",
+    },
+    title: "Daily reports",
+    body: "The foreman sends hours, photos and delays before leaving the site.",
+  },
 ];
 
 export default function WorkPage() {
@@ -201,9 +237,24 @@ export default function WorkPage() {
                     {e.body}
                   </p>
                   <div className="mt-8 grid grid-cols-1 items-center gap-8 md:grid-cols-[1fr_230px]">
-                    {e.desktop && <Desktop {...e.desktop} />}
+                    <Desktop {...e.desktop} />
                     <Phone {...e.phone} />
                   </div>
+                  {e.id === "construction" && (
+                    <div className="mt-12 grid grid-cols-1 gap-10 sm:grid-cols-2">
+                      {FIELD_SCREENS.map((f) => (
+                        <div key={f.title}>
+                          <Phone {...f.shot} />
+                          <h4 className="mt-6 text-center text-lg font-bold">
+                            {f.title}
+                          </h4>
+                          <p className="mx-auto mt-1 max-w-xs text-center text-ink/70">
+                            {f.body}
+                          </p>
+                        </div>
+                      ))}
+                    </div>
+                  )}
                   {e.id === "barbershops" && (
                     <div className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-3">
                       {SHOP_SCREENS.map((s) => (

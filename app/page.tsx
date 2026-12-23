@@ -17,7 +17,7 @@ const WORK_TILES = [
   { href: "/work#barbershops", label: "Barbershops", src: "/work/barber-phone.webp" },
   { href: "/work#fitness", label: "Fitness studios", src: "/work/studio-iphone.webp" },
   { href: "/work#coaches", label: "Online and personal coaches", src: "/work/coach-phone.webp" },
-  { href: "/work#construction", label: "Construction and home services", src: "/work/home-phone.webp" },
+  { href: "/work#construction", label: "Construction and home services", src: "/work/build-today.webp" },
 ];
 
 export default function Home() {
@@ -99,15 +99,15 @@ export default function Home() {
             <div className="mt-12 grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-14">
               <div className="lg:col-span-7">
                 <Image
-                  src="/work/coach-desk.webp"
-                  alt="Example coaching dashboard listing clients, their program and week"
+                  src="/work/build-desk.webp"
+                  alt="Example weekly crew schedule for a builder, with jobs, start times and equipment"
                   width={1600}
                   height={1000}
                   sizes="(min-width: 1024px) 58vw, 100vw"
                   className="w-full rounded-2xl"
                 />
                 <p className="mt-3 text-sm text-paper/60">
-                  Example design with made-up people.
+                  Example design with a made-up company.
                 </p>
               </div>
               <div className="space-y-6 lg:col-span-5">

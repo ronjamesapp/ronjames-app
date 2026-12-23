@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Nav from "@/components/nav";
 import Footer from "@/components/footer";
+import { Phone } from "@/components/device";
 import { ADDRESS_LINE, BUSINESS, SOFTWARE_SERVICES } from "@/lib/business";
 
 export const metadata: Metadata = {
@@ -13,16 +14,43 @@ export const metadata: Metadata = {
 
 const SCREENS = [
   {
-    src: "/work/barber-desk.webp",
-    alt: "Example barbershop schedule with four barbers and a walk-in waiting",
-    title: "See the whole day at once",
-    body: "Every booking, person and walk-in on one schedule, updated as the day changes.",
+    src: "/work/build-desk.webp",
+    alt: "Example weekly crew schedule for a builder, with jobs, start times and where each piece of equipment is",
+    title: "Schedule crews and equipment",
+    body: "The whole week on one board. Crews get their start time, job site and notes by text and in the iPhone app.",
   },
   {
-    src: "/work/coach-desk.webp",
-    alt: "Example coaching dashboard listing clients, their program and week",
-    title: "Know who needs you",
-    body: "Clients, programs, check-ins and messages in one list, so nobody waits for a reply.",
+    src: "/work/build-job.webp",
+    alt: "Example time and materials ticket with labor, equipment, materials and a customer signature",
+    title: "Get time and materials signed on site",
+    body: "Labor, equipment and materials go on one ticket. The customer signs it, and it goes to accounting.",
+  },
+  {
+    src: "/work/home-desk.webp",
+    alt: "Example home services job board with estimates sent, scheduled, today and invoiced",
+    title: "Follow a job from estimate to paid",
+    body: "Estimates, today's visits and invoices on one board, with a text to the customer when a time changes.",
+  },
+];
+
+const PHONES = [
+  {
+    src: "/work/build-today.webp",
+    alt: "Example crew app with today's start time, job site map and crew",
+    title: "Today's job",
+    body: "Start time, directions, notes and who is on the crew.",
+  },
+  {
+    src: "/work/build-inspect.webp",
+    alt: "Example truck inspection checklist with one item that needs repair",
+    title: "Truck inspections",
+    body: "Problems go to the shop with a photo before the truck leaves.",
+  },
+  {
+    src: "/work/build-report.webp",
+    alt: "Example daily report with work done, photos, delays and a signature",
+    title: "Daily reports",
+    body: "Hours, photos and delays, signed and sent from the site.",
   },
 ];
 
@@ -89,8 +117,8 @@ export default function SoftwarePage() {
               What it can look like
             </h2>
             <p className="mt-5 max-w-prose2 text-ink/70">
-              These are example designs. The people and bookings shown are made
-              up.
+              These are example designs. The companies, people and jobs shown
+              are made up.
             </p>
             <div className="mt-14 space-y-20">
               {SCREENS.map((s) => (
@@ -110,6 +138,18 @@ export default function SoftwarePage() {
                     <p className="mt-2 leading-relaxed text-ink/70">{s.body}</p>
                   </figcaption>
                 </figure>
+              ))}
+            </div>
+            <h3 className="mt-20 text-2xl font-bold tracking-tight sm:text-3xl">
+              On the crew&apos;s iPhone
+            </h3>
+            <div className="mt-10 grid grid-cols-1 gap-12 sm:grid-cols-3 sm:gap-8">
+              {PHONES.map((f) => (
+                <div key={f.src} className="text-center">
+                  <Phone src={f.src} alt={f.alt} />
+                  <h4 className="mt-6 text-lg font-bold">{f.title}</h4>
+                  <p className="mx-auto mt-1 max-w-xs text-ink/70">{f.body}</p>
+                </div>
               ))}
             </div>
           </div>
