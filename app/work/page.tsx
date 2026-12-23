@@ -79,7 +79,7 @@ const EXAMPLES: {
   id: string;
   title: string;
   body: string;
-  desktop: Shot;
+  desktop?: Shot;
   phone: Shot;
 }[] = [
   {
@@ -112,10 +112,6 @@ const EXAMPLES: {
     id: "construction",
     title: "Construction and home services",
     body: "The office tracks jobs, crews and equipment. The customer sees when the technician arrives and what will be done.",
-    desktop: {
-      src: "/software/equipment-board.jpg",
-      alt: "Equipment board from a field operations app, shown with sample data",
-    },
     phone: {
       src: "/work/home-phone.webp",
       alt: "Example home services app showing a technician on the way",
@@ -186,31 +182,6 @@ export default function WorkPage() {
           </section>
         ))}
 
-        <section id="field-operations" className="panel-dark py-20 sm:py-28">
-          <div className="container-x grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-14">
-            <div className="lg:col-span-5">
-              <h2 className="h-section text-3xl text-paper sm:text-5xl">
-                Field operations
-              </h2>
-              <p className="mt-4 font-semibold">Web app and iPhone app</p>
-              <p className="mt-4 leading-relaxed text-paper/75">
-                Crew scheduling, trip reports, vehicle inspections, receipts and
-                equipment for a heavy equipment company. The company name is
-                removed and the data is made up.
-              </p>
-              <a href="/software#screens" className="btn-on-dark mt-8">
-                See more screens
-              </a>
-            </div>
-            <div className="lg:col-span-7">
-              <Desktop
-                src="/software/dashboard.jpg"
-                alt="Field operations home screen with tiles for scheduling, jobs, reports and equipment"
-              />
-            </div>
-          </div>
-        </section>
-
         <section id="industries" className="py-20 sm:py-28">
           <div className="container-x">
             <h2 className="h-section max-w-4xl text-3xl sm:text-5xl">
@@ -230,7 +201,7 @@ export default function WorkPage() {
                     {e.body}
                   </p>
                   <div className="mt-8 grid grid-cols-1 items-center gap-8 md:grid-cols-[1fr_230px]">
-                    <Desktop {...e.desktop} />
+                    {e.desktop && <Desktop {...e.desktop} />}
                     <Phone {...e.phone} />
                   </div>
                   {e.id === "barbershops" && (

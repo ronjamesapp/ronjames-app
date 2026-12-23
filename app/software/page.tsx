@@ -13,22 +13,16 @@ export const metadata: Metadata = {
 
 const SCREENS = [
   {
-    src: "/software/dashboard.jpg",
-    alt: "Home screen with tiles for crew scheduling, jobs, trip reports, inspections, receipts, team and equipment",
-    title: "One home screen for the whole operation",
-    body: "Scheduling, jobs, reports, receipts, team and equipment sit behind one sign-in. Each person sees only what their permissions allow.",
+    src: "/work/barber-desk.webp",
+    alt: "Example barbershop schedule with four barbers and a walk-in waiting",
+    title: "See the whole day at once",
+    body: "Every booking, person and walk-in on one schedule, updated as the day changes.",
   },
   {
-    src: "/software/equipment-board.jpg",
-    alt: "Equipment board with columns for in service, on site and maintenance",
-    title: "Know where every asset is",
-    body: "Drag equipment between In Service, On Site and Maintenance. Assets on a job show which job they are assigned to.",
-  },
-  {
-    src: "/software/inspections.jpg",
-    alt: "Vehicle inspection board separating satisfactory inspections from those with defects",
-    title: "Inspections that reach the office",
-    body: "Daily vehicle inspection reports are sorted by result, so defects stand out. Any report can be downloaded as a PDF.",
+    src: "/work/coach-desk.webp",
+    alt: "Example coaching dashboard listing clients, their program and week",
+    title: "Know who needs you",
+    body: "Clients, programs, check-ins and messages in one list, so nobody waits for a reply.",
   },
 ];
 
@@ -92,11 +86,11 @@ export default function SoftwarePage() {
         <section id="screens" className="py-20 sm:py-28">
           <div className="container-x">
             <h2 className="h-section text-3xl sm:text-5xl">
-              A field operations app we built
+              What it can look like
             </h2>
             <p className="mt-5 max-w-prose2 text-ink/70">
-              These screens use sample data. The company, people and jobs shown
-              are made up.
+              These are example designs. The people and bookings shown are made
+              up.
             </p>
             <div className="mt-14 space-y-20">
               {SCREENS.map((s) => (
@@ -104,7 +98,7 @@ export default function SoftwarePage() {
                   <Image
                     src={s.src}
                     alt={s.alt}
-                    width={1680}
+                    width={1600}
                     height={1000}
                     sizes="(min-width: 1280px) 1184px, 100vw"
                     className="w-full rounded-2xl border border-ink/10"

@@ -99,15 +99,15 @@ export default function Home() {
             <div className="mt-12 grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-14">
               <div className="lg:col-span-7">
                 <Image
-                  src="/software/equipment-board.jpg"
-                  alt="Equipment board from a field operations app, shown with sample data"
-                  width={1680}
+                  src="/work/coach-desk.webp"
+                  alt="Example coaching dashboard listing clients, their program and week"
+                  width={1600}
                   height={1000}
                   sizes="(min-width: 1024px) 58vw, 100vw"
                   className="w-full rounded-2xl"
                 />
                 <p className="mt-3 text-sm text-paper/60">
-                  Field operations app, shown with sample data.
+                  Example design with made-up people.
                 </p>
               </div>
               <div className="space-y-6 lg:col-span-5">
