@@ -1,8 +1,10 @@
 # News: a pattern for every platform on Brand Moat AIOS
 
-Company news that looks and feels like a social wall, made from the company's own records, with Z answering in the thread. Decided January 1, 2027.
+Company news that looks and feels like a social feed, made from the company's own records, with Z answering in the thread. Decided January 1, 2027.
 
 **The main copy** is `docs/patterns/news-wall.md` in the fitness studio app's private repository, where it was built first. Follow that file. This repository is public, so the access rules and database design stay there and are not copied here.
+
+**Layout**, decided the same day: one vertical feed, with a row that scrolls sideways when there are several posts of a kind, such as live numbers. Ask Z opens in a drawer from the right. Z is always the drawn character, never a plain letter.
 
 ## State on ronjames.app
 
@@ -13,7 +15,7 @@ Company news that looks and feels like a social wall, made from the company's ow
 
 ## What the website may say
 
-- It looks like a social wall and is made from the company's own records.
+- It looks like a social feed and is made from the company's own records.
 - Each person sees only their own work, and every post says why it is there.
 - Z opens under a post, answers with sources and suggests what to add.
 

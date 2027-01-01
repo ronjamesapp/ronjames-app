@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { NEWS_POSTS, ROLES_IN_NEWS, type NewsPost, type Role } from "@/lib/news";
 
 function Z({ className = "" }: { className?: string }) {
@@ -39,25 +39,19 @@ function Visual({ v }: { v: NewsPost["visual"] }) {
           alt={v.alt}
           width={1600}
           height={1000}
-          sizes="(min-width: 1280px) 290px, (min-width: 768px) 45vw, 100vw"
+          sizes="(min-width: 680px) 640px, 100vw"
           className="w-full rounded-xl"
         />
       );
-    case "people":
+    case "live":
       return (
-        <div
-          role="img"
-          aria-label={`${v.came} of ${v.of} places taken`}
-          className="flex flex-wrap gap-2"
-        >
-          {Array.from({ length: v.of }, (_, i) => (
-            <span
-              key={i}
-              className={`h-7 w-7 rounded-full border-2 ${
-                i < v.came ? "border-accent bg-accent" : "border-ink/50"
-              }`}
-            />
-          ))}
+        <div className="flex-1 rounded-xl bg-ink p-4 text-paper">
+          <p className="flex items-center justify-end gap-2 text-sm">
+            <span aria-hidden="true" className="h-2 w-2 rounded-full bg-paper" />
+            Live
+          </p>
+          <p className="mt-2 text-4xl font-black tracking-tight">{v.big}</p>
+          <p className="mt-1 font-bold leading-tight">{v.label}</p>
         </div>
       );
     case "podcast":
@@ -100,65 +94,120 @@ function Visual({ v }: { v: NewsPost["visual"] }) {
         </svg>
       );
     }
-    case "bars": {
-      const max = Math.max(...v.rows.map((r) => r[1]));
-      return (
-        <ul className="space-y-2 text-sm">
-          {v.rows.map(([label, n]) => (
-            <li key={label} className="grid grid-cols-[92px_1fr_16px] items-center gap-3">
-              <span>{label}</span>
-              <span
-                aria-hidden="true"
-                className="h-5 rounded bg-accent"
-                style={{ width: `${(n / max) * 100}%` }}
-              />
-              <b>{n}</b>
-            </li>
-          ))}
-        </ul>
-      );
-    }
     case "quote":
       return null;
   }
 }
 
+function Post({
+  p,
+  small = false,
+  onAsk,
+}: {
+  p: NewsPost;
+  small?: boolean;
+  onAsk: () => void;
+}) {
+  const quote = p.visual.kind === "quote";
+  return (
+    <article
+      className={`flex flex-col gap-3 rounded-2xl bg-white p-5 ${
+        small ? "w-[264px] shrink-0 snap-start" : ""
+      }`}
+    >
+      <p className="text-sm text-ink/70">
+        <b className="block text-base text-ink">{p.from}</b>
+        {p.when}
+      </p>
+      <Visual v={p.visual} />
+      <h3
+        className={
+          p.visual.kind === "live"
+            ? "sr-only"
+            : `font-bold leading-tight tracking-tight ${quote ? "text-2xl" : "text-xl"}`
+        }
+      >
+        {quote ? `“${p.title}”` : p.title}
+      </h3>
+      {p.visual.kind === "quote" && <p className="text-sm">{p.visual.by}</p>}
+      <Stats p={p} />
+      {!small && <p className="text-sm text-ink/70">{p.why}</p>}
+      <button
+        type="button"
+        aria-haspopup="dialog"
+        aria-label={`Ask Z about: ${p.title}`}
+        onClick={onAsk}
+        className="-ml-2 flex min-h-[44px] w-fit items-center gap-2 rounded-xl px-2 font-semibold hover:bg-ink/5"
+      >
+        <Z className="h-7 w-7" />
+        Ask Z
+      </button>
+    </article>
+  );
+}
+
+function Stats({ p }: { p: NewsPost }) {
+  if (!p.stats) return null;
+  return (
+    <p className="flex flex-wrap gap-x-5">
+      {p.stats.map(([n, label]) => (
+        <span key={label}>
+          <b className="text-2xl">{n}</b> {label}
+        </span>
+      ))}
+    </p>
+  );
+}
+
+const ARROW =
+  "grid h-11 w-11 place-items-center rounded-full border border-ink/50 bg-white text-xl hover:bg-ink hover:text-paper";
+
+// One vertical feed. Live numbers sit in a row that scrolls sideways, and a
+// question opens in a drawer from the right.
 export default function NewsWall() {
   const [role, setRole] = useState<Role>("owner");
-  const [openId, setOpenId] = useState("friends");
+  const [openId, setOpenId] = useState<string | null>(null);
   const [asked, setAsked] = useState<Record<string, string[]>>({});
 
-  const panel = useRef<HTMLDivElement>(null);
+  const row = useRef<HTMLDivElement>(null);
+  const drawer = useRef<HTMLDialogElement>(null);
 
-  // The thread sits beside the posts on a wide screen and below them on a small one.
-  function openThread(id: string) {
-    setOpenId(id);
-    if (window.matchMedia("(min-width: 1280px)").matches) return;
-    requestAnimationFrame(() => {
-      panel.current?.focus({ preventScroll: true });
-      panel.current?.scrollIntoView({ block: "center" });
-    });
+  const mine = NEWS_POSTS.filter((p) => p.roles.includes(role));
+  const live = mine.filter((p) => p.visual.kind === "live");
+  const feed = mine.filter((p) => p.visual.kind !== "live").slice(0, 2);
+
+  const open = NEWS_POSTS.find((p) => p.id === openId);
+  const thread = (open && asked[open.id]) ?? [];
+  const left = open?.questions.filter((x) => !thread.includes(x.q)) ?? [];
+
+  // The browser keeps focus inside the dialog and gives it back on close.
+  useEffect(() => {
+    if (openId) drawer.current?.showModal();
+  }, [openId]);
+
+  function slide(by: number) {
+    const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    row.current?.scrollBy({ left: by * 280, behavior: calm ? "auto" : "smooth" });
   }
 
   function ask(q: string) {
+    if (!open) return;
     setAsked({ ...asked, [open.id]: [...thread, q] });
-    panel.current?.focus({ preventScroll: true });
+    drawer.current?.focus({ preventScroll: true });
   }
 
-  const posts = NEWS_POSTS.filter((p) => p.roles.includes(role)).slice(0, 3);
-  const open = posts.find((p) => p.id === openId) ?? posts[0];
-  const thread = asked[open.id] ?? [];
-  const left = open.questions.filter((x) => !thread.includes(x.q));
-
   return (
-    <div>
-      <div role="group" aria-label="See the wall as" className="flex flex-wrap gap-2">
+    <div className="mx-auto max-w-[680px]">
+      <div role="group" aria-label="See the feed as" className="flex flex-wrap gap-2">
         {ROLES_IN_NEWS.map((r) => (
           <button
             key={r.id}
             type="button"
             aria-pressed={role === r.id}
-            onClick={() => setRole(r.id)}
+            onClick={() => {
+              setRole(r.id);
+              row.current?.scrollTo({ left: 0 });
+            }}
             className={`min-h-[44px] rounded-full px-5 font-semibold transition ${
               role === r.id ? "bg-ink text-paper" : "bg-white hover:bg-ink/10"
             }`}
@@ -168,98 +217,114 @@ export default function NewsWall() {
         ))}
       </div>
 
-      <div className="mt-6 grid grid-cols-1 items-start gap-4 md:grid-cols-2 xl:grid-cols-4">
-        {posts.map((p) => (
-          <article
-            key={p.id}
-            className={`space-y-3 rounded-2xl bg-white p-5 transition motion-safe:hover:-translate-y-1 hover:shadow-[0_20px_40px_-20px_rgba(0,0,0,0.4)] ${
-              p.id === open.id ? "ring-[3px] ring-ink" : ""
-            }`}
-          >
-            <p className="text-sm text-ink/70">
-              <b className="block text-base text-ink">{p.from}</b>
-              {p.when}
-            </p>
-            <Visual v={p.visual} />
-            <h3
-              className={`font-bold leading-tight tracking-tight ${
-                p.visual.kind === "quote" ? "text-2xl" : "text-xl"
-              }`}
-            >
-              {p.visual.kind === "quote" ? `“${p.title}”` : p.title}
-            </h3>
-            {p.visual.kind === "quote" && <p className="text-sm">{p.visual.by}</p>}
-            {p.stats && (
-              <p className="flex flex-wrap gap-x-5">
-                {p.stats.map(([n, label]) => (
-                  <span key={label}>
-                    <b className="text-2xl">{n}</b> {label}
-                  </span>
-                ))}
-              </p>
-            )}
-            <p className="text-sm text-ink/70">{p.why}</p>
-            <button
-              type="button"
-              aria-pressed={p.id === open.id}
-              aria-label={`Ask Z about: ${p.title}`}
-              onClick={() => openThread(p.id)}
-              className="-ml-2 flex min-h-[44px] items-center gap-2 rounded-xl px-2 font-semibold hover:bg-ink/5"
-            >
-              <Z className="h-7 w-7" />
-              Ask Z
-            </button>
-          </article>
-        ))}
-
-        <div
-          ref={panel}
-          tabIndex={-1}
-          role="group"
-          aria-label={`Thread with Z about: ${open.title}`}
-          className="space-y-4 rounded-2xl bg-ink p-5 text-paper outline-none"
-        >
-          <p className="text-lg font-bold leading-tight">{open.title}</p>
-          <div aria-live="polite" className="space-y-4">
-            {thread.length === 0 && (
-              <p className="text-paper/80">
-                Pick a question. Z answers under the post and says where the
-                answer came from.
-              </p>
-            )}
-            {thread.map((q) => {
-              const item = open.questions.find((x) => x.q === q)!;
-              return (
-                <div key={q} className="space-y-3">
-                  <p className="ml-auto w-fit max-w-[90%] rounded-2xl rounded-br-sm bg-white/15 px-4 py-2">
-                    {q}
-                  </p>
-                  <div className="flex gap-2">
-                    <Z className="h-9 w-9 shrink-0 rounded-lg bg-white p-1" />
-                    <div className="rounded-2xl rounded-tl-sm bg-white p-4 text-ink">
-                      <p>{item.a}</p>
-                      <p className="mt-2 text-sm text-ink/70">From {item.source}</p>
-                    </div>
-                  </div>
-                </div>
-              );
-            })}
-          </div>
-          {left.map((x) => (
-            <button
-              key={x.q}
-              type="button"
-              onClick={() => ask(x.q)}
-              className="block min-h-[44px] rounded-3xl bg-white px-5 py-2 text-left font-semibold text-ink hover:bg-[#dadde2]"
-            >
-              {x.q}
-            </button>
-          ))}
+      <div className="mt-8 flex items-center justify-between">
+        <h3 className="text-xl font-bold tracking-tight">Right now</h3>
+        <div className="flex gap-2">
+          <button type="button" aria-label="Right now: back" onClick={() => slide(-1)} className={ARROW}>
+            <span aria-hidden="true">←</span>
+          </button>
+          <button type="button" aria-label="Right now: next" onClick={() => slide(1)} className={ARROW}>
+            <span aria-hidden="true">→</span>
+          </button>
         </div>
+      </div>
+      <div
+        ref={row}
+        className="relative -mx-1 mt-3 flex snap-x gap-3 overflow-x-auto px-1 pb-3 pt-1"
+      >
+        {live.map((p) => (
+          <Post key={p.id} p={p} small onAsk={() => setOpenId(p.id)} />
+        ))}
+      </div>
+
+      <div className="mt-3 grid gap-4">
+        {feed.map((p) => (
+          <Post key={p.id} p={p} onAsk={() => setOpenId(p.id)} />
+        ))}
       </div>
       <p className="mt-5 text-sm text-ink/70">
         Example posts from a made-up studio.
       </p>
+
+      <dialog
+        ref={drawer}
+        tabIndex={-1}
+        aria-label={open ? `Ask Z about: ${open.title}` : undefined}
+        onClose={() => setOpenId(null)}
+        onClick={(e) => {
+          if (e.target === drawer.current) drawer.current.close();
+        }}
+        className="m-0 ml-auto h-dvh max-h-none w-full max-w-[1000px] overflow-y-auto bg-white p-0 text-ink outline-none backdrop:bg-black/60 xl:w-[80vw]"
+      >
+        {open && (
+          <div className="min-h-full p-5 sm:p-8">
+            <div className="flex items-center justify-between text-sm text-ink/70">
+              <p>
+                {open.from}, {open.when.toLowerCase()}
+              </p>
+              <button
+                type="button"
+                aria-label="Close"
+                onClick={() => drawer.current?.close()}
+                className="grid h-11 w-11 place-items-center rounded-full bg-ink/5 text-2xl text-ink hover:bg-ink/10"
+              >
+                <span aria-hidden="true">×</span>
+              </button>
+            </div>
+            <div className="mt-4 grid gap-8 lg:grid-cols-[1fr_1.2fr]">
+              <div className="space-y-4">
+                <Visual v={open.visual} />
+                <p className="text-2xl font-bold leading-tight tracking-tight">
+                  {open.visual.kind === "quote" ? `“${open.title}”` : open.title}
+                </p>
+                <Stats p={open} />
+                <p className="text-sm text-ink/70">{open.why}</p>
+              </div>
+              <div className="space-y-4">
+                <div aria-live="polite" className="space-y-4">
+                  {thread.length === 0 && (
+                    <div className="flex gap-2">
+                      <Z className="h-9 w-9 shrink-0" />
+                      <p className="rounded-2xl rounded-tl-sm bg-ink/5 p-4">
+                        Pick a question. I’ll say where the answer came from.
+                      </p>
+                    </div>
+                  )}
+                  {thread.map((q) => {
+                    const item = open.questions.find((x) => x.q === q)!;
+                    return (
+                      <div key={q} className="space-y-3">
+                        <p className="ml-auto w-fit max-w-[90%] rounded-2xl rounded-br-sm bg-ink px-4 py-2 text-paper">
+                          {q}
+                        </p>
+                        <div className="flex gap-2">
+                          <Z className="h-9 w-9 shrink-0" />
+                          <div className="rounded-2xl rounded-tl-sm bg-ink/5 p-4">
+                            <p>{item.a}</p>
+                            <p className="mt-2 text-sm text-ink/75">
+                              From {item.source}
+                            </p>
+                          </div>
+                        </div>
+                      </div>
+                    );
+                  })}
+                </div>
+                {left.map((x) => (
+                  <button
+                    key={x.q}
+                    type="button"
+                    onClick={() => ask(x.q)}
+                    className="block min-h-[44px] rounded-3xl border border-ink/50 px-5 py-2 text-left font-semibold hover:bg-ink/5"
+                  >
+                    {x.q}
+                  </button>
+                ))}
+              </div>
+            </div>
+          </div>
+        )}
+      </dialog>
     </div>
   );
 }

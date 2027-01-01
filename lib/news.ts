@@ -12,11 +12,10 @@ export type NewsPost = {
   roles: Role[];
   visual:
     | { kind: "picture"; src: string; alt: string }
-    | { kind: "people"; came: number; of: number }
+    | { kind: "live"; big: string; label: string }
     | { kind: "podcast"; length: string; start: string }
     | { kind: "quote"; by: string }
-    | { kind: "line"; points: number[] }
-    | { kind: "bars"; rows: [string, number][] };
+    | { kind: "line"; points: number[] };
   stats?: [string, string][];
   questions: { q: string; a: string; source: string }[];
 };
@@ -61,11 +60,11 @@ export const NEWS_POSTS: NewsPost[] = [
   {
     id: "tuesday",
     from: "Front desk",
-    when: "1 hour ago",
-    title: "Tuesday 6 PM is almost full again",
+    when: "Just now",
+    title: "14 of 16 places booked for Tuesday 6 PM",
     why: "Here because it is almost full.",
     roles: ["owner", "sales", "coach"],
-    visual: { kind: "people", came: 14, of: 16 },
+    visual: { kind: "live", big: "14 of 16", label: "places booked for Tuesday 6 PM" },
     questions: [
       {
         q: "How does that compare?",
@@ -99,17 +98,10 @@ export const NEWS_POSTS: NewsPost[] = [
     id: "trials",
     from: "Sales",
     when: "Today",
-    title: "Four trials end this week",
+    title: "4 trials end this week",
     why: "Here because these are your trials.",
     roles: ["sales"],
-    visual: {
-      kind: "bars",
-      rows: [
-        ["Ready to join", 2],
-        ["Not sure", 1],
-        ["Went quiet", 1],
-      ],
-    },
+    visual: { kind: "live", big: "4", label: "trials end this week" },
     questions: [
       {
         q: "Who do I call first?",
@@ -140,13 +132,61 @@ export const NEWS_POSTS: NewsPost[] = [
     when: "Yesterday",
     title: "I joined because my coach remembered my knee.",
     why: "Here because it is a new review.",
-    roles: ["coach"],
+    roles: ["sales", "coach"],
     visual: { kind: "quote", by: "Dee-Nice, new member" },
     questions: [
       {
         q: "Have others said this?",
         a: "Three reviews this month name a coach. Two of them name the same one.",
         source: "Reviews",
+      },
+    ],
+  },
+  {
+    id: "joined",
+    from: "Members",
+    when: "Just now",
+    title: "9 new members this week",
+    why: "Here because it is a live number.",
+    roles: ["owner", "sales", "marketing"],
+    visual: { kind: "live", big: "9", label: "new members this week" },
+    questions: [
+      {
+        q: "Where did they come from?",
+        a: "All nine came with a friend who is already a member.",
+        source: "Member records",
+      },
+    ],
+  },
+  {
+    id: "today",
+    from: "Front desk",
+    when: "Just now",
+    title: "21 of 32 places booked today",
+    why: "Here because it is a live number.",
+    roles: ["owner", "coach"],
+    visual: { kind: "live", big: "21 of 32", label: "places booked today" },
+    questions: [
+      {
+        q: "Which class has room?",
+        a: "The 11:30 AM class. Five of 16 places are taken.",
+        source: "Class bookings",
+      },
+    ],
+  },
+  {
+    id: "asked",
+    from: "Sales",
+    when: "Just now",
+    title: "5 people asked for a trial from a post",
+    why: "Here because it is a live number.",
+    roles: ["owner", "marketing"],
+    visual: { kind: "live", big: "5", label: "people asked for a trial from a post" },
+    questions: [
+      {
+        q: "Which post?",
+        a: "Three came from the warm-up clip and two from the bring-a-friend post.",
+        source: "Trial form answers",
       },
     ],
   },
