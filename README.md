@@ -1,10 +1,10 @@
 # ronjames.app
 
-Next.js 14 (App Router) + Tailwind. Deployed on Vercel. Replaces the prior Wix Studio site.
+Next.js 16 (App Router) + Tailwind. Deployed on Vercel. Replaces the prior Wix Studio site.
 
 ## Stack
 
-- **Framework**: Next.js 14 (App Router, TypeScript)
+- **Framework**: Next.js 16 (App Router, TypeScript)
 - **Styling**: Tailwind CSS, custom utility classes
 - **Booking**: Routes to Ron's existing Google Calendar appointment scheduling (env-configurable; can swap to Cal.com later by changing `NEXT_PUBLIC_BOOKING_URL`)
 - **Contact form**: Edge route at `/api/contact`. Optional Resend integration.
