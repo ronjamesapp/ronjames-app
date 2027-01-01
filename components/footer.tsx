@@ -26,6 +26,7 @@ export default function Footer() {
           <ul className="mt-4 space-y-2 text-sm">
             <li><a href="/work" className="hover:underline">Work</a></li>
             <li><a href="/software" className="hover:underline">Software</a></li>
+            <li><a href="/learn-something" className="hover:underline">It’s Not What You Think</a></li>
             <li><a href="/#services" className="hover:underline">Services</a></li>
             <li><a href="/#lab" className="hover:underline">The Lab</a></li>
             <li><a href="/#founder" className="hover:underline">Founder</a></li>

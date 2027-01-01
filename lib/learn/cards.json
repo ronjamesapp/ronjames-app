@@ -1,0 +1,538 @@
+[
+ {
+  "key": "first-year",
+  "topic": "myth",
+  "line": "“Most businesses fail in the first year.”",
+  "sub": "They don't",
+  "number": false,
+  "storyTitle": "Two out of three last two years",
+  "story": "On average, 67.7% of new US businesses with employees are still there after two years, and 49.2% after five.",
+  "lessonTitle": "The hard part comes later",
+  "lesson": "Getting started isn't the big risk. Staying useful for five years is.",
+  "tryTitle": "Plan for year three",
+  "tryText": "What will customers still pay you for in three years? Write one sentence.",
+  "source": "SBA Office of Advocacy, 2026 FAQ (PDF)",
+  "url": "https://advocacy.sba.gov/wp-content/uploads/2026/02/FINAL_FAQsAboutSmallBusiness_2026_012826.pdf",
+  "checkBy": "2027-06-30",
+  "ask": "How many new US businesses are still open after two years?",
+  "choices": [
+   "One in ten",
+   "One in three",
+   "Two in three"
+  ],
+  "answer": 3
+ },
+ {
+  "key": "felt-faster",
+  "topic": "myth",
+  "line": "“I can feel that AI saves me time.”",
+  "sub": "Feeling and the clock disagreed",
+  "number": false,
+  "storyTitle": "Sixteen developers, 246 tasks",
+  "story": "In early 2025 they took 19% longer with AI. Afterwards they still believed it had made them 20% faster.",
+  "lessonTitle": "The tools have changed since",
+  "lesson": "Newer tests by the same group point to faster work, but they call that evidence weak. So measure your own.",
+  "tryTitle": "Time one task twice",
+  "tryText": "Do the same kind of job once with AI and once without. Write down both times.",
+  "source": "METR, July 2025. The page links to its 2026 update",
+  "url": "https://metr.org/blog/2025-07-10-early-2025-ai-experienced-os-dev-study/",
+  "more": {
+   "label": "Free AI training for small businesses, by Google",
+   "url": "https://grow.google/ai-for-small-businesses"
+  },
+  "ask": "Developers felt 20% faster with AI in 2025. What did the clock say?",
+  "choices": [
+   "40% faster",
+   "No change",
+   "19% slower"
+  ],
+  "answer": 3
+ },
+ {
+  "key": "spreadsheets",
+  "topic": "fact",
+  "line": "94%",
+  "sub": "Of the checked spreadsheets had a mistake in them",
+  "number": true,
+  "storyTitle": "85 real ones, looked at closely",
+  "story": "Researcher Raymond Panko put several studies together. Almost every spreadsheet had at least one error.",
+  "lessonTitle": "Careful people make them too",
+  "lesson": "It isn't about being sloppy. Long sheets simply have many places to go wrong.",
+  "tryTitle": "Check your most important one",
+  "tryText": "Pick the sheet you price or pay from. Work out three rows by hand.",
+  "source": "Raymond Panko, paper on spreadsheet errors, posted in 2016 (PDF)",
+  "url": "https://arxiv.org/pdf/1602.02601",
+  "ask": "How many of the checked business spreadsheets had a mistake?",
+  "choices": [
+   "14%",
+   "54%",
+   "94%"
+  ],
+  "answer": 3
+ },
+ {
+  "key": "two-days",
+  "topic": "fact",
+  "line": "42 hours",
+  "sub": "The average time companies took to answer a new lead",
+  "number": true,
+  "storyTitle": "2,241 US companies were tested",
+  "story": "37% answered within an hour. But 23% never answered at all. The test is from 2011.",
+  "lessonTitle": "Most of your competitors are slow",
+  "lesson": "Being quick is one of the few advantages that doesn't cost much.",
+  "tryTitle": "Test yourself",
+  "tryText": "Send your own contact form a message tonight. See who answers, and when.",
+  "source": "Oldroyd, McElheran and Elkington, Harvard Business Review, 2011, quoted by SmartCompany",
+  "url": "https://www.smartcompany.com.au/marketing/20110704-are-you-letting-online-leads-go-cold/",
+  "ask": "In a test of 2,241 companies, how many never answered a new lead?",
+  "choices": [
+   "3%",
+   "23%",
+   "63%"
+  ],
+  "answer": 2
+ },
+ {
+  "key": "jobs",
+  "topic": "fact",
+  "line": "45.9%",
+  "sub": "Of private sector workers in the US work at a small business",
+  "number": true,
+  "storyTitle": "62.3 million people",
+  "story": "Small businesses also created 61% of the net new jobs since 1995.",
+  "lessonTitle": "Small isn't a side story",
+  "lesson": "Nearly half of working people know your kind of day from the inside.",
+  "tryTitle": "Ask your newest person",
+  "tryText": "What surprised them in their first week? They still see what you stopped seeing.",
+  "source": "SBA Office of Advocacy, 2026 FAQ (PDF)",
+  "url": "https://advocacy.sba.gov/wp-content/uploads/2026/02/FINAL_FAQsAboutSmallBusiness_2026_012826.pdf",
+  "checkBy": "2027-06-30",
+  "ask": "How many private sector workers in the US work at a small business?",
+  "choices": [
+   "About 10%",
+   "About 25%",
+   "Almost half"
+  ],
+  "answer": 3
+ },
+ {
+  "key": "small-businesses",
+  "topic": "market",
+  "line": "36.2 million",
+  "sub": "Small businesses in the US",
+  "number": true,
+  "storyTitle": "99.9% of all businesses",
+  "story": "And most of them are one person: 29.8 million have no employees. That is the count for 2022, published in 2026.",
+  "lessonTitle": "Almost none of them are your market",
+  "lesson": "The useful number is smaller: those with the problem you solve, and the money to fix it.",
+  "tryTitle": "Describe one",
+  "tryText": "Write down one real business you could help, and what its problem costs each month.",
+  "source": "SBA Office of Advocacy, 2026 FAQ (PDF)",
+  "url": "https://advocacy.sba.gov/wp-content/uploads/2026/02/FINAL_FAQsAboutSmallBusiness_2026_012826.pdf",
+  "checkBy": "2027-06-30",
+  "ask": "How many US small businesses have no employees?",
+  "choices": [
+   "About 1 in 10",
+   "About half",
+   "About 8 in 10"
+  ],
+  "answer": 3
+ },
+ {
+  "key": "ai-spending",
+  "topic": "market",
+  "line": "$2.7 trillion",
+  "sub": "World spending on AI in 2026, forecast",
+  "number": true,
+  "storyTitle": "Up 49.5% in a year",
+  "story": "More than half of it, about $1.5 trillion, goes to infrastructure such as servers and data centers.",
+  "lessonTitle": "Big numbers hide the small ones",
+  "lesson": "Hardly any of that is a shop owner paying for help. Size the part you can really sell to.",
+  "tryTitle": "Count to one hundred",
+  "tryText": "Could you name a hundred businesses that need what you sell? That list beats any forecast.",
+  "source": "Gartner, September 16, 2026",
+  "url": "https://gartner.com/en/newsroom/press-releases/2026-09-16-gartner-forecasts-worldwide-ai-spending-to-grow-49-point-5-percent-in-2026",
+  "checkBy": "2027-09-30",
+  "ask": "Where does most of the world's AI money go?",
+  "choices": [
+   "Infrastructure",
+   "Software",
+   "Training people"
+  ],
+  "answer": 1
+ },
+ {
+  "key": "six-months",
+  "topic": "growth",
+  "line": "20% to 23%",
+  "sub": "Of US firms expect to use AI within six months",
+  "number": false,
+  "storyTitle": "Up from 17% to 20% now",
+  "story": "That's what firms told the Census Bureau between December 2025 and May 2026.",
+  "lessonTitle": "Most firms haven't started",
+  "lesson": "Being early is still possible, and so is taking your time.",
+  "tryTitle": "Ask around",
+  "tryText": "Ask three owners what they use AI for. Notice how often it's “nothing yet”.",
+  "source": "US Census Bureau, May 2026",
+  "url": "https://census.gov/library/stories/2026/05/ai-use-businesses.html",
+  "checkBy": "2027-06-30",
+  "more": {
+   "label": "Free AI training for small businesses, by Google",
+   "url": "https://grow.google/ai-for-small-businesses"
+  },
+  "ask": "How many US firms expected to use AI within six months?",
+  "choices": [
+   "About 2 in 10",
+   "About 5 in 10",
+   "About 9 in 10"
+  ],
+  "answer": 1
+ },
+ {
+  "key": "retail",
+  "topic": "growth",
+  "line": "Shops are behind on AI",
+  "sub": "About 14% of US retailers use it",
+  "number": false,
+  "storyTitle": "Finance is far ahead",
+  "story": "33.9% of finance and insurance firms use AI, and 39.7% of information firms. Retail is below the average of 19.8%.",
+  "lessonTitle": "A gap is room to grow",
+  "lesson": "In a trade where few have started, one small improvement is easy to notice.",
+  "tryTitle": "Look at your own trade",
+  "tryText": "Which task does everyone in your trade still do by hand?",
+  "source": "US Census Bureau, May 2026",
+  "url": "https://census.gov/library/stories/2026/05/ai-use-businesses.html",
+  "checkBy": "2027-06-30",
+  "ask": "Which of these uses AI the least?",
+  "choices": [
+   "Finance and insurance",
+   "Retail",
+   "Information"
+  ],
+  "answer": 2
+ },
+ {
+  "key": "size-gap",
+  "topic": "trend",
+  "line": "Big companies use AI twice as much as the smallest",
+  "sub": "May 2026",
+  "number": false,
+  "storyTitle": "Size makes the difference",
+  "story": "37% of US firms with 250 or more people say they use AI. Among firms with four people or fewer, it's less than 20%.",
+  "lessonTitle": "What it means for you",
+  "lesson": "Being small isn't a reason to wait. Many of your neighbors haven't started either.",
+  "tryTitle": "Choose one job",
+  "tryText": "Pick the task you repeat most, and try AI on that one only.",
+  "source": "US Census Bureau, May 2026",
+  "url": "https://census.gov/library/stories/2026/05/ai-use-businesses.html",
+  "checkBy": "2027-06-30",
+  "more": {
+   "label": "Free AI training for small businesses, by Google",
+   "url": "https://grow.google/ai-for-small-businesses"
+  },
+  "ask": "How many US firms with 250 or more people use AI?",
+  "choices": [
+   "17%",
+   "37%",
+   "87%"
+  ],
+  "answer": 2
+ },
+ {
+  "key": "two-speeds",
+  "topic": "trend",
+  "line": "AI is growing in teams of 20 and up",
+  "sub": "Smaller teams stand still",
+  "number": false,
+  "storyTitle": "Two speeds",
+  "story": "From December 2025 to May 2026, use went up in firms with at least 20 people. In smaller ones it didn't change much.",
+  "lessonTitle": "The likely reason is time",
+  "lesson": "Small teams often have nobody to set things up. That is our guess, not the Census Bureau's.",
+  "tryTitle": "Block one hour",
+  "tryText": "Put one hour a week in your calendar to improve how you work.",
+  "source": "US Census Bureau, May 2026",
+  "url": "https://census.gov/library/stories/2026/05/ai-use-businesses.html",
+  "checkBy": "2027-06-30",
+  "ask": "Where did AI use go up between December and May?",
+  "choices": [
+   "Firms with 20 or more people",
+   "Firms with under 20 people",
+   "Everywhere"
+  ],
+  "answer": 1
+ },
+ {
+  "key": "ask-ai",
+  "topic": "trend",
+  "line": "From 6% to 45% in one year",
+  "sub": "People asking AI for a local business",
+  "number": false,
+  "storyTitle": "A new way to choose",
+  "story": "In 2025, 6% of US shoppers used ChatGPT or other AI to find a local business. In 2026 it was 45%.",
+  "lessonTitle": "It can only repeat what it finds",
+  "lesson": "Clear, recent words on your website and in your reviews matter more than before.",
+  "tryTitle": "Ask it about yourself",
+  "tryText": "Ask an AI what your business does. Is the answer still true?",
+  "source": "BrightLocal, Local Consumer Review Survey 2026, 1,002 US adults",
+  "url": "https://www.brightlocal.com/research/local-consumer-review-survey/",
+  "checkBy": "2027-06-30",
+  "ask": "How many US shoppers now use AI to find local businesses?",
+  "choices": [
+   "6%",
+   "25%",
+   "45%"
+  ],
+  "answer": 3
+ },
+ {
+  "key": "by-hand",
+  "topic": "think",
+  "line": "What do you still do by hand that you'd be embarrassed to do in a year?",
+  "sub": "No right answer",
+  "number": false,
+  "storyTitle": "You already know it",
+  "story": "It's usually the task you sigh at before you start.",
+  "lessonTitle": "Small is fine",
+  "lesson": "An hour a week is 52 hours a year. That's more than a working week.",
+  "tryTitle": "Time it once",
+  "tryText": "Write down how long it takes today. That number helps you decide.",
+  "source": "Written by Ronzo Marketing Group"
+ },
+ {
+  "key": "month-away",
+  "topic": "think",
+  "line": "What would stop if you were away for a month?",
+  "sub": "No right answer",
+  "number": false,
+  "storyTitle": "A quiet test of your business",
+  "story": "Some things would run on. Others live only in your head.",
+  "lessonTitle": "Each answer is a to-do",
+  "lesson": "Whatever stops first is the first thing to write down.",
+  "tryTitle": "Write one page",
+  "tryText": "Explain that one task so someone else could do it tomorrow.",
+  "source": "Written by Ronzo Marketing Group"
+ },
+ {
+  "key": "who-to-be",
+  "topic": "words",
+  "line": "First say to yourself who you wish to be.",
+  "sub": "Epictetus",
+  "number": false,
+  "storyTitle": "The runner decides first",
+  "story": "Athletes first decide what they want to be, he says, and then they do what fits. A long-distance runner trains one way, a sprinter another.",
+  "lessonTitle": "Decide, then do what fits",
+  "lesson": "Without that first answer, every tool looks equally good. With it, many choices make themselves.",
+  "tryTitle": "Finish the sentence",
+  "tryText": "“My business is the one that…” Then do one small thing today that fits.",
+  "source": "Epictetus, Discourses, book 3, chapter 23. English by George Long, 1877"
+ },
+ {
+  "key": "scope-creep",
+  "topic": "term",
+  "line": "Scope creep",
+  "sub": "How small projects get big",
+  "number": false,
+  "storyTitle": "One small extra at a time",
+  "story": "Each new wish sounds tiny. Together they move the date and the price, and nobody decided that.",
+  "lessonTitle": "A list protects both sides",
+  "lesson": "Write new ideas down for version two. Nothing is lost, and the first version ships.",
+  "tryTitle": "Start a “later” list",
+  "tryText": "Put the last three ideas on it. Do they still feel urgent?",
+  "source": "Written by Ronzo Marketing Group",
+  "ask": "What is scope creep?",
+  "choices": [
+   "A project that grows bit by bit",
+   "A slow computer",
+   "A hidden fee"
+  ],
+  "answer": 1
+ },
+ {
+  "key": "churn",
+  "topic": "term",
+  "line": "Churn",
+  "sub": "Customers who leave",
+  "number": false,
+  "storyTitle": "The hole in the bucket",
+  "story": "It's the share of customers who stop in a month or a year. New ones don't help much if the old ones run out.",
+  "lessonTitle": "Keeping is quieter than winning",
+  "lesson": "Nobody celebrates a customer who stayed. They may be worth more than the new one.",
+  "tryTitle": "Call one",
+  "tryText": "Who was a regular and went quiet? Ask what changed, and don't sell anything.",
+  "source": "Written by Ronzo Marketing Group",
+  "ask": "What does churn measure?",
+  "choices": [
+   "New visitors",
+   "Customers who leave",
+   "Late payments"
+  ],
+  "answer": 2
+ },
+ {
+  "key": "loop",
+  "topic": "term",
+  "line": "Human in the loop",
+  "sub": "A person says yes before it goes out",
+  "number": false,
+  "storyTitle": "The machine drafts, you decide",
+  "story": "AI writes the reply or the price. Nothing reaches a customer until someone has read it.",
+  "lessonTitle": "Use it where mistakes hurt",
+  "lesson": "A wrong picture idea costs nothing. A wrong price or promise does.",
+  "tryTitle": "Draw your line",
+  "tryText": "Name one thing AI may do alone in your business, and one it never may.",
+  "source": "Written by Ronzo Marketing Group",
+  "more": {
+   "label": "Free AI training for small businesses, by Google",
+   "url": "https://grow.google/ai-for-small-businesses"
+  },
+  "ask": "What does “human in the loop” mean?",
+  "choices": [
+   "A person checks before it goes out",
+   "A chatbot with a name",
+   "A call center"
+  ],
+  "answer": 1
+ },
+ {
+  "key": "discount",
+  "topic": "money",
+  "line": "10% off can cost a third of your profit",
+  "sub": "Discounts",
+  "number": false,
+  "storyTitle": "Do the sum",
+  "story": "You sell for $100 and it costs you $70. You keep $30. At $90 you keep $20, so you need 50% more sales to earn the same.",
+  "lessonTitle": "Give something else",
+  "lesson": "An extra that costs you little often feels bigger than a lower price.",
+  "tryTitle": "Try it with your price",
+  "tryText": "Take your best seller, and work out what 10% off does to what you keep.",
+  "source": "Example numbers, not ours",
+  "more": {
+   "label": "Production and costs, free lessons at Khan Academy",
+   "url": "https://www.khanacademy.org/economics-finance-domain/microeconomics/firm-economic-profit/introduction-to-production-and-costs"
+  },
+  "ask": "You keep $30 of every $100. What do you lose with 10% off?",
+  "choices": [
+   "3% of your profit",
+   "10% of your profit",
+   "A third of your profit"
+  ],
+  "answer": 3
+ },
+ {
+  "key": "five-percent",
+  "topic": "money",
+  "line": "5% a month is almost half in a year",
+  "sub": "Losing customers",
+  "number": false,
+  "storyTitle": "Do the sum",
+  "story": "Start with 100 customers and lose 5% each month. After twelve months, 54 are left.",
+  "lessonTitle": "Small leaks add up",
+  "lesson": "You would need 46 new customers only to stand still.",
+  "tryTitle": "Find your number",
+  "tryText": "Count last month's customers. How many of them came back this month?",
+  "source": "Example numbers, not ours",
+  "more": {
+   "label": "Production and costs, free lessons at Khan Academy",
+   "url": "https://www.khanacademy.org/economics-finance-domain/microeconomics/firm-economic-profit/introduction-to-production-and-costs"
+  },
+  "ask": "You lose 5% of your 100 customers every month. How many are left after a year?",
+  "choices": [
+   "95",
+   "54",
+   "40"
+  ],
+  "answer": 2
+ },
+ {
+  "key": "five-hours",
+  "topic": "money",
+  "line": "Five hours a week can cost $10,400 a year",
+  "sub": "Work done by hand",
+  "number": false,
+  "storyTitle": "Do the sum",
+  "story": "Five hours at $40 an hour is $200 a week. Over 52 weeks that's $10,400.",
+  "lessonTitle": "Now you can compare",
+  "lesson": "A tool is only expensive next to what the work costs today. Sometimes the tool still loses.",
+  "tryTitle": "Use your own hours",
+  "tryText": "Hours a week, times the hourly cost, times 52. Is it worth fixing?",
+  "source": "Example numbers, not ours",
+  "ask": "Five hours a week at $40 an hour. What does that cost in a year?",
+  "choices": [
+   "$2,400",
+   "$10,400",
+   "$24,000"
+  ],
+  "answer": 2
+ },
+ {
+  "key": "messy-before",
+  "topic": "tactic",
+  "line": "Show the mess you started with",
+  "sub": "Before and after",
+  "number": false,
+  "storyTitle": "People look for themselves",
+  "story": "A finished app looks like someone else's. A messy spreadsheet looks like theirs.",
+  "lessonTitle": "Honest sells",
+  "lesson": "Say what was broken, what you changed and what still isn't perfect.",
+  "tryTitle": "Find one “before”",
+  "tryText": "Take a picture of something before you fix it this week.",
+  "source": "Written by Ronzo Marketing Group",
+  "more": {
+   "label": "The art of storytelling, free lessons by Pixar and Khan Academy",
+   "url": "https://www.khanacademy.org/computing/pixar/storytelling"
+  }
+ },
+ {
+  "key": "one-hour",
+  "topic": "tactic",
+  "line": "Answer within the hour",
+  "sub": "New leads",
+  "number": false,
+  "storyTitle": "Nearly seven times as likely",
+  "story": "Companies that got in touch within an hour were nearly seven times as likely to have a real talk with a lead as those an hour later. That was in 2011.",
+  "lessonTitle": "First doesn't have to be perfect",
+  "lesson": "“Got it, I'll call you at three” is an answer.",
+  "tryTitle": "Write it once",
+  "tryText": "Save one short, friendly reply on your phone. Use it for the next lead.",
+  "source": "Oldroyd, McElheran and Elkington, Harvard Business Review, 2011, quoted by SmartCompany",
+  "url": "https://www.smartcompany.com.au/marketing/20110704-are-you-letting-online-leads-go-cold/",
+  "more": {
+   "label": "Content Marketing, a free HubSpot Academy course",
+   "url": "https://academy.hubspot.com/courses/content-marketing"
+  },
+  "ask": "How much better did companies do when they answered within an hour?",
+  "choices": [
+   "A little",
+   "Twice as well",
+   "Nearly seven times"
+  ],
+  "answer": 3
+ },
+ {
+  "key": "old-reviews",
+  "topic": "tactic",
+  "line": "Old reviews stop working",
+  "sub": "Three months",
+  "number": false,
+  "storyTitle": "Fresh ones count",
+  "story": "74% of US shoppers only care about reviews from the last three months. And 47% won't use a place with fewer than 20.",
+  "lessonTitle": "A steady trickle wins",
+  "lesson": "Two a month all year does more than thirty in one week.",
+  "tryTitle": "Ask two customers",
+  "tryText": "Ask two people this week, each with a direct link.",
+  "source": "BrightLocal, Local Consumer Review Survey 2026, 1,002 US adults",
+  "url": "https://www.brightlocal.com/research/local-consumer-review-survey/",
+  "checkBy": "2027-06-30",
+  "more": {
+   "label": "Content Marketing, a free HubSpot Academy course",
+   "url": "https://academy.hubspot.com/courses/content-marketing"
+  },
+  "ask": "How old may a review be before most people stop caring?",
+  "choices": [
+   "Three months",
+   "One year",
+   "Three years"
+  ],
+  "answer": 1
+ }
+]
