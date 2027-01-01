@@ -7,6 +7,8 @@ import { front, inARow, lastWeek, mixed, TOPICS, topicName, type Topic } from "@
 import { LearnCard, LearnToday, Tick } from "./card";
 import { useLearn } from "./store";
 
+const FIRST = 12;
+
 const weekday = (d: string, style: "narrow" | "long") => new Date(d + "T12:00:00Z").toLocaleDateString("en", { weekday: style, timeZone: "UTC" });
 
 function Progress() {
@@ -28,6 +30,7 @@ function Progress() {
 export function LearnBoard() {
   const l = useLearn();
   const [kind, setKind] = useState<Topic | "all" | "saved">("all");
+  const [all, setAll] = useState(false);
   // The order is set when the page opens, so a tile doesn't jump away after it was learned.
   const [order, setOrder] = useState<string[]>([]);
   useEffect(() => { if (l.day) setOrder(mixed(l.cards, l.learned).map((c) => c.key)); }, [l.day]); // eslint-disable-line react-hooks/exhaustive-deps
@@ -39,11 +42,16 @@ export function LearnBoard() {
       <div className="ln-top"><section aria-labelledby="ln-today"><h2 id="ln-today">Today’s card</h2><LearnToday /></section><Progress /></div>
       <section className="ln-more" aria-labelledby="ln-more">
         <h2 id="ln-more">More to learn</h2>
-        <div className="ln-chips" role="group" aria-label="Topics">{(["all", ...topics.map((t) => t.key), "saved"] as const).map((k) => <button key={k} type="button" aria-pressed={kind === k} onClick={() => setKind(k)}>{k === "all" ? "All" : k === "saved" ? "Saved" : topicName(k)}</button>)}</div>
-        {list.length ? <ul className="ln-grid">{list.map((c) => {
+        <div className="ln-chips" role="group" aria-label="Topics">{(["all", ...topics.map((t) => t.key), "saved"] as const).map((k) => {
+          const mine = cards.filter((c) => c.topic === k), d = mine.filter((c) => l.learned.includes(c.key)).length;
+          return <button key={k} type="button" aria-pressed={kind === k} onClick={() => { setKind(k); setAll(false); }}>{k === "all" ? "All" : k === "saved" ? "Saved" : topicName(k)}{mine.length > 0 && <span className="ln-n"><span aria-hidden="true">{d}/{mine.length}</span><span className="sr-only">{d} of {mine.length} learned</span></span>}</button>;
+        })}</div>
+        {list.length ? <ul className="ln-grid">{list.map((c, i) => {
           const ok = l.learned.includes(c.key), ask = !!c.ask && !ok;
-          return <li key={c.key}><Link href={`/learn-something/${c.key}`} className="ln-tile"><span>{topicName(c.topic)}{ok && <i><Tick /><span className="sr-only">Learned</span></i>}</span><span><b>{front(c, ok)}</b><small>{ask ? "Guess first" : c.sub}</small></span></Link></li>;
+          // Hidden ones stay in the page, so search engines find every card.
+          return <li key={c.key} hidden={!all && i >= FIRST}><Link href={`/learn-something/${c.key}`} className={ask ? "ln-tile ask" : "ln-tile"}><span>{topicName(c.topic)}{ok && <i><Tick /><span className="sr-only">Learned</span></i>}</span><span><b>{front(c, ok)}</b><small>{ask ? "Guess first" : c.sub}</small></span></Link></li>;
         })}</ul> : <p>{kind === "saved" ? "Nothing saved yet. Open a card and press Save." : "That’s all for now."}</p>}
+        {!all && list.length > FIRST && <button type="button" className="btn-ghost ln-all" onClick={() => setAll(true)}>Show all {list.length}</button>}
       </section>
     </>
   );

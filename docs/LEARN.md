@@ -1,4 +1,4 @@
-# Learn something new
+# It’s Not What You Think (the learning page)
 
 A card a day for people who run a business, at `/learn-something`. Each card also has its own address, so it can be shared.
 
@@ -11,6 +11,15 @@ A card a day for people who run a business, at `/learn-something`. Each card als
 | `scripts/qa-learn.mjs` | Walks the page on phone and desktop |
 
 Put today's card on any page with `import { LearnToday } from "@/components/learn/card"` and `<LearnToday />`.
+
+## The look
+
+`STYLE` in `lib/learn/rules.ts` picks it:
+
+- `bold` (now on): the OSAI.video layout. Near-black page, wide italic title, one big red card, cream tiles to guess and dark tiles to read. Styles in `components/learn/bold.css`.
+- `plain`: white, in this site's own colors.
+
+`<LearnToday />` on another page always has the plain look.
 
 ## Writing a card
 

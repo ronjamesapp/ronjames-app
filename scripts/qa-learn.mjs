@@ -1,4 +1,4 @@
-// Walks "Learn something new" on phone and desktop. npm run build, npx next start -p 4199, then:
+// Walks "It’s Not What You Think" on phone and desktop. npm run build, npx next start -p 4199, then:
 //   node scripts/qa-learn.mjs [url] [path to axe.min.js]     (needs Playwright)
 import { createRequire } from "node:module";
 import { mkdirSync, readFileSync } from "node:fs";
@@ -22,8 +22,9 @@ try {
       must(!small.length, `${name} ${size}: small targets ${small}`);
       await p.screenshot({ path: `${out}/${name}-${size}.png`, fullPage: true });
     };
-    await p.goto(base + "/work"); await p.locator("footer").getByRole("link", { name: "Learn something new" }).click();
-    await p.getByRole("heading", { level: 1, name: "Learn something new" }).waitFor(); await check("page");
+    await p.goto(base + "/work"); await p.locator("footer").getByRole("link", { name: "It’s Not What You Think" }).click();
+    await p.getByRole("heading", { level: 1, name: "It’s Not What You Think" }).waitFor(); await check("page");
+    must(await p.locator(".ln-tile:visible").count() === 12, `${size}: twelve tiles first`); await p.getByRole("button", { name: /^Show all/ }).click(); must(await p.locator(".ln-tile:visible").count() === 23, `${size}: show all`);
     await p.locator(".ln-tile", { hasText: "checked business spreadsheets" }).click(); await p.waitForURL("**/spreadsheets"); await check("guess");
     await p.getByRole("button", { name: "94%" }).focus(); await p.keyboard.press("Enter"); await p.waitForTimeout(300);
     must(await p.locator(".ln-party").count() === 1, `${size}: no confetti`);

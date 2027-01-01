@@ -1,4 +1,7 @@
-/** Learn something new: which card shows on which day. Plain functions, so they can be tested. */
+/** It’s Not What You Think, the learning page: which card shows on which day. Plain functions, so they can be tested. */
+/** The look of the page. "bold" is the OSAI.video layout: near-black page, one big red card, cream and dark tiles. "plain" is white, in this site's own colors. */
+export const STYLE: "bold" | "plain" = "bold";
+
 export type Topic = "myth" | "term" | "fact" | "market" | "think" | "growth" | "trend" | "words" | "money" | "tactic";
 export type Card = {
   key: string; topic: Topic; line: string; sub: string; number: boolean;
