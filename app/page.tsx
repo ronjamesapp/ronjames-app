@@ -4,6 +4,7 @@ import Footer from "@/components/footer";
 import { Desktop, Phone } from "@/components/device";
 import Testimonials from "@/components/testimonials";
 import ContactForm from "@/components/contact-form";
+import NewsWall from "@/components/news-wall";
 import Booking from "@/components/booking";
 import { BUSINESS, PILLARS, SOFTWARE_SERVICES } from "@/lib/business";
 import {
@@ -163,6 +164,22 @@ export default function Home() {
             <a href="/work" className="btn-primary mt-12">
               See all the work
             </a>
+          </div>
+        </section>
+
+        {/* NEWS */}
+        <section id="news" className="panel-mute py-20 sm:py-28">
+          <div className="container-x">
+            <h2 className="h-section max-w-4xl text-4xl sm:text-5xl">
+              Your business, as a feed your team wants to open.
+            </h2>
+            <p className="mb-10 mt-5 max-w-prose2 text-lg text-ink/80">
+              News comes with the apps we build. It reads like a social wall,
+              and each person sees what fits their job: what sold, who showed
+              up, which post worked and what the industry is talking about. Z,
+              the assistant, answers in a thread under any post.
+            </p>
+            <NewsWall />
           </div>
         </section>
 
