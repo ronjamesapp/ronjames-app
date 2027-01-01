@@ -1,33 +1,24 @@
-# News: one pattern for every platform
+# News: a pattern for every platform on Brand Moat AIOS
 
-Applies to every platform built on Brand Moat AIOS. Each brand keeps its own look. The rules below stay the same.
-Decided January 1, 2027. The fitness studio app leads the shared design; when its document changes, update this one.
+Company news that looks and feels like a social wall, made from the company's own records, with Z answering in the thread. Decided January 1, 2027.
 
-## What it is
+**The main copy** is `docs/patterns/news-wall.md` in the fitness studio app's private repository, where it was built first. Follow that file. This repository is public, so the access rules and database design stay there and are not copied here.
 
-A wall of posts, like social media, that shows each person what moved in their part of the business and their industry.
+## State on ronjames.app
 
-| Post | Shows | Opens |
-| --- | --- | --- |
-| Picture | A photo or screen of the work | The page it came from |
-| Numbers | Attendance, sales, campaign results, followers | The report or list behind the number |
-| Quote | What a customer said, in their own words | The conversation |
-| Needs you | One thing waiting for an answer | The place to answer it |
-| Industry | An article, podcast or short video picked by the research agent | The original source, always named |
+| Part | State |
+| --- | --- |
+| Section on the home page | Built: `lib/news.ts` (example posts) and `components/news-wall.tsx` |
+| The real wall | Not built. It needs sign-in, a database and records first |
 
-## Rules
+## What the website may say
 
-1. **Posts fit the job.** Sales sees campaign results. Coaches see attendance. Owners and senior leaders see across teams. The database decides who may read a post, not only the screen.
-2. **Each post says why it is there,** in one line.
-3. **Numbers come from real records.** No source, no post. Samples are labelled as samples.
-4. **The wall learns.** Useful brings more of that kind. Hide brings less, and can be undone.
-5. **New posts wait.** A button says how many arrived, so the page never jumps while someone reads.
-6. **Z opens a thread under a post.** Suggested questions come first and narrow as the person types. Every answer names its source. When the sources don't hold the answer, Z says so.
-7. **Z suggests where a post goes next:** a task, a draft, the Notebook. Anything that leaves the business waits for a person's yes.
-8. **Accessible by default.** One column on a phone, 44 pixel targets, keyboard paths, visible focus, and no movement when the person asks for less.
+- It looks like a social wall and is made from the company's own records.
+- Each person sees only their own work, and every post says why it is there.
+- Z opens under a post, answers with sources and suggests what to add.
 
-## In this repository
+## What it may not say yet
 
-- `lib/news.ts` holds the example posts.
-- `components/news-wall.tsx` is the section on the home page.
-- There is no signed-in area here yet, so there is no real feed. The feed itself needs accounts, a database and agents first.
+- Social media numbers in real time. They are typed in until an account is connected.
+- That AI finds the industry news. A person picks the links.
+- That News is live, until it is live in at least one app.

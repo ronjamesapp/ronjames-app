@@ -174,10 +174,10 @@ export default function Home() {
               Your business, as a feed your team wants to open.
             </h2>
             <p className="mb-10 mt-5 max-w-prose2 text-lg text-ink/80">
-              News comes with the apps we build. It reads like a social wall,
-              and each person sees what fits their job: what sold, who showed
-              up, which post worked and what the industry is talking about. Z,
-              the assistant, answers in a thread under any post.
+              News is part of the apps we build. It looks like a social wall,
+              made from your company’s own records. Each person sees only their
+              own work, and every post says why it’s there. Ask Z, the
+              assistant, under any post, and the answer names its source.
             </p>
             <NewsWall />
           </div>
